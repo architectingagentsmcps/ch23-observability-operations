@@ -1,0 +1,341 @@
+{
+  "status": "passed",
+  "chapter": 23,
+  "checks": [
+    "actual concurrent admission: two accepted and two 429, no expiry-based slot release",
+    "actual Temporal cancellation observed before slots are reused",
+    "actual API/worker/MCP/source trace, safe field allowlist and three completed activities"
+  ],
+  "artifacts": {
+    "load_http_statuses": [
+      200,
+      200,
+      429,
+      429
+    ],
+    "trace": {
+      "trace_id": "1c4a2172461443dbad61bed8bd8ba8e5",
+      "spans": [
+        {
+          "id": "f2c1b43ea6ed3965",
+          "trace_id": "1c4a2172461443dbad61bed8bd8ba8e5",
+          "parent_id": null,
+          "component": "api",
+          "operation": "job.start",
+          "status": "completed",
+          "elapsed_ms": 42.798625014256686,
+          "attempt": 1,
+          "recorded_at": 1792690562.2611284
+        },
+        {
+          "id": "194e98b29acc94ab",
+          "trace_id": "1c4a2172461443dbad61bed8bd8ba8e5",
+          "parent_id": "a0bf610df8f291aa",
+          "component": "course-mcp",
+          "operation": "mcp.http",
+          "status": "completed",
+          "elapsed_ms": 3.8737500144634396,
+          "attempt": 1,
+          "recorded_at": 1792690562.6093588
+        },
+        {
+          "id": "c53244208a79b051",
+          "trace_id": "1c4a2172461443dbad61bed8bd8ba8e5",
+          "parent_id": "a0bf610df8f291aa",
+          "component": "course-mcp",
+          "operation": "mcp.http",
+          "status": "completed",
+          "elapsed_ms": 8.899417007341981,
+          "attempt": 1,
+          "recorded_at": 1792690562.6242085
+        },
+        {
+          "id": "2775067101dffbe5",
+          "trace_id": "1c4a2172461443dbad61bed8bd8ba8e5",
+          "parent_id": "a0bf610df8f291aa",
+          "component": "course-mcp",
+          "operation": "mcp.http",
+          "status": "completed",
+          "elapsed_ms": 1.1808330018538982,
+          "attempt": 1,
+          "recorded_at": 1792690562.6311483
+        },
+        {
+          "id": "cb0e2dfb12088809",
+          "trace_id": "1c4a2172461443dbad61bed8bd8ba8e5",
+          "parent_id": "a0bf610df8f291aa",
+          "component": "course-mcp",
+          "operation": "mcp.http",
+          "status": "completed",
+          "elapsed_ms": 3.804333013249561,
+          "attempt": 1,
+          "recorded_at": 1792690562.6365616
+        },
+        {
+          "id": "34c3a2c85afa695d",
+          "trace_id": "1c4a2172461443dbad61bed8bd8ba8e5",
+          "parent_id": "a0bf610df8f291aa",
+          "component": "course-mcp",
+          "operation": "mcp.http",
+          "status": "completed",
+          "elapsed_ms": 0.3430419892538339,
+          "attempt": 1,
+          "recorded_at": 1792690562.6385558
+        },
+        {
+          "id": "8c27bc533edb4aae",
+          "trace_id": "1c4a2172461443dbad61bed8bd8ba8e5",
+          "parent_id": "85144ac9dd67ef7f",
+          "component": "retrieval",
+          "operation": "source.lookup",
+          "status": "completed",
+          "elapsed_ms": 3.6416669900063425,
+          "attempt": 1,
+          "recorded_at": 1792690562.6452172
+        },
+        {
+          "id": "85144ac9dd67ef7f",
+          "trace_id": "1c4a2172461443dbad61bed8bd8ba8e5",
+          "parent_id": "a0bf610df8f291aa",
+          "component": "course-mcp",
+          "operation": "mcp.http",
+          "status": "completed",
+          "elapsed_ms": 7.970125006977469,
+          "attempt": 1,
+          "recorded_at": 1792690562.6474278
+        },
+        {
+          "id": "e0006a7b08f0d031",
+          "trace_id": "1c4a2172461443dbad61bed8bd8ba8e5",
+          "parent_id": "a0bf610df8f291aa",
+          "component": "retrieval",
+          "operation": "source.lookup",
+          "status": "completed",
+          "elapsed_ms": 2.389874978689477,
+          "attempt": 1,
+          "recorded_at": 1792690562.6509166
+        },
+        {
+          "id": "a0bf610df8f291aa",
+          "trace_id": "1c4a2172461443dbad61bed8bd8ba8e5",
+          "parent_id": null,
+          "component": "workflow-worker",
+          "operation": "read_lesson",
+          "status": "completed",
+          "elapsed_ms": 116.6620839794632,
+          "attempt": 1,
+          "recorded_at": 1792690562.6550057
+        },
+        {
+          "id": "9812d97999016208",
+          "trace_id": "1c4a2172461443dbad61bed8bd8ba8e5",
+          "parent_id": "8dd6d64af39b179d",
+          "component": "course-mcp",
+          "operation": "mcp.http",
+          "status": "completed",
+          "elapsed_ms": 0.5548330082092434,
+          "attempt": 1,
+          "recorded_at": 1792690562.6906288
+        },
+        {
+          "id": "98edd0d66331c5d0",
+          "trace_id": "1c4a2172461443dbad61bed8bd8ba8e5",
+          "parent_id": "8dd6d64af39b179d",
+          "component": "course-mcp",
+          "operation": "mcp.http",
+          "status": "completed",
+          "elapsed_ms": 2.1968329965602607,
+          "attempt": 1,
+          "recorded_at": 1792690562.6938667
+        },
+        {
+          "id": "9cd63d713a776b81",
+          "trace_id": "1c4a2172461443dbad61bed8bd8ba8e5",
+          "parent_id": "8dd6d64af39b179d",
+          "component": "course-mcp",
+          "operation": "mcp.http",
+          "status": "completed",
+          "elapsed_ms": 0.36733399610966444,
+          "attempt": 1,
+          "recorded_at": 1792690562.6966987
+        },
+        {
+          "id": "5a5fcde013ffd963",
+          "trace_id": "1c4a2172461443dbad61bed8bd8ba8e5",
+          "parent_id": "8dd6d64af39b179d",
+          "component": "course-mcp",
+          "operation": "mcp.http",
+          "status": "completed",
+          "elapsed_ms": 1.8226660031359643,
+          "attempt": 1,
+          "recorded_at": 1792690562.6994185
+        },
+        {
+          "id": "ca604375869b85ac",
+          "trace_id": "1c4a2172461443dbad61bed8bd8ba8e5",
+          "parent_id": "8dd6d64af39b179d",
+          "component": "course-mcp",
+          "operation": "mcp.http",
+          "status": "completed",
+          "elapsed_ms": 0.5279589968267828,
+          "attempt": 1,
+          "recorded_at": 1792690562.7020833
+        },
+        {
+          "id": "f1d713f7234682f8",
+          "trace_id": "1c4a2172461443dbad61bed8bd8ba8e5",
+          "parent_id": "4e7f8deb67a2e999",
+          "component": "retrieval",
+          "operation": "source.lookup",
+          "status": "completed",
+          "elapsed_ms": 2.283125009853393,
+          "attempt": 1,
+          "recorded_at": 1792690562.7076764
+        },
+        {
+          "id": "4e7f8deb67a2e999",
+          "trace_id": "1c4a2172461443dbad61bed8bd8ba8e5",
+          "parent_id": "8dd6d64af39b179d",
+          "component": "course-mcp",
+          "operation": "mcp.http",
+          "status": "completed",
+          "elapsed_ms": 5.742374982219189,
+          "attempt": 1,
+          "recorded_at": 1792690562.7093136
+        },
+        {
+          "id": "d0e5501309c5b180",
+          "trace_id": "1c4a2172461443dbad61bed8bd8ba8e5",
+          "parent_id": "8dd6d64af39b179d",
+          "component": "retrieval",
+          "operation": "source.lookup",
+          "status": "completed",
+          "elapsed_ms": 2.102166006807238,
+          "attempt": 1,
+          "recorded_at": 1792690562.7132826
+        },
+        {
+          "id": "8dd6d64af39b179d",
+          "trace_id": "1c4a2172461443dbad61bed8bd8ba8e5",
+          "parent_id": null,
+          "component": "workflow-worker",
+          "operation": "list_practice",
+          "status": "completed",
+          "elapsed_ms": 32.14833399397321,
+          "attempt": 1,
+          "recorded_at": 1792690562.7153327
+        },
+        {
+          "id": "a1b017b013142453",
+          "trace_id": "1c4a2172461443dbad61bed8bd8ba8e5",
+          "parent_id": "f8fcbe37329bd5b1",
+          "component": "course-mcp",
+          "operation": "mcp.http",
+          "status": "completed",
+          "elapsed_ms": 0.5852080066688359,
+          "attempt": 1,
+          "recorded_at": 1792690562.7468798
+        },
+        {
+          "id": "42b70d398b4b0a7b",
+          "trace_id": "1c4a2172461443dbad61bed8bd8ba8e5",
+          "parent_id": "f8fcbe37329bd5b1",
+          "component": "course-mcp",
+          "operation": "mcp.http",
+          "status": "completed",
+          "elapsed_ms": 2.6908340223599225,
+          "attempt": 1,
+          "recorded_at": 1792690562.7508984
+        },
+        {
+          "id": "18c2499344c8dc8e",
+          "trace_id": "1c4a2172461443dbad61bed8bd8ba8e5",
+          "parent_id": "f8fcbe37329bd5b1",
+          "component": "course-mcp",
+          "operation": "mcp.http",
+          "status": "completed",
+          "elapsed_ms": 0.5434579798020422,
+          "attempt": 1,
+          "recorded_at": 1792690562.7566662
+        },
+        {
+          "id": "4d5f7c3c7e81dccb",
+          "trace_id": "1c4a2172461443dbad61bed8bd8ba8e5",
+          "parent_id": "f8fcbe37329bd5b1",
+          "component": "course-mcp",
+          "operation": "mcp.http",
+          "status": "completed",
+          "elapsed_ms": 4.754458001116291,
+          "attempt": 1,
+          "recorded_at": 1792690562.7633893
+        },
+        {
+          "id": "a7e8d540b53f2946",
+          "trace_id": "1c4a2172461443dbad61bed8bd8ba8e5",
+          "parent_id": "f8fcbe37329bd5b1",
+          "component": "course-mcp",
+          "operation": "mcp.http",
+          "status": "completed",
+          "elapsed_ms": 2.945207990705967,
+          "attempt": 1,
+          "recorded_at": 1792690562.7684786
+        },
+        {
+          "id": "969f47d3453109bf",
+          "trace_id": "1c4a2172461443dbad61bed8bd8ba8e5",
+          "parent_id": "f8fcbe37329bd5b1",
+          "component": "course-mcp",
+          "operation": "mcp.http",
+          "status": "completed",
+          "elapsed_ms": 3.986832976806909,
+          "attempt": 1,
+          "recorded_at": 1792690562.773963
+        },
+        {
+          "id": "f8fcbe37329bd5b1",
+          "trace_id": "1c4a2172461443dbad61bed8bd8ba8e5",
+          "parent_id": null,
+          "component": "workflow-worker",
+          "operation": "calculate_ipv4",
+          "status": "completed",
+          "elapsed_ms": 35.57433298556134,
+          "attempt": 1,
+          "recorded_at": 1792690562.7750778
+        }
+      ],
+      "max_active_jobs": 2,
+      "max_attempts_per_activity": 3,
+      "provider_calls": 0,
+      "provider_cost": 0,
+      "cost_scope": "Deterministic provider usage only; hosting and human cost excluded",
+      "retention": "Explicit purge of operational spans; durable intent/audit retained separately",
+      "qualification": "W3C-compatible local SQL instrumentation, not an OpenTelemetry collector or production SLO"
+    },
+    "events": [
+      "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+      "EVENT_TYPE_ACTIVITY_TASK_STARTED",
+      "EVENT_TYPE_ACTIVITY_TASK_COMPLETED",
+      "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+      "EVENT_TYPE_ACTIVITY_TASK_STARTED",
+      "EVENT_TYPE_ACTIVITY_TASK_COMPLETED",
+      "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+      "EVENT_TYPE_ACTIVITY_TASK_STARTED",
+      "EVENT_TYPE_ACTIVITY_TASK_COMPLETED",
+      "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "EVENT_TYPE_WORKFLOW_EXECUTION_COMPLETED"
+    ]
+  },
+  "recorded_at": "2026-10-22T17:36:03.069045+00:00"
+}

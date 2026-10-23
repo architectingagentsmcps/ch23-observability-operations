@@ -1,0 +1,104 @@
+{
+  "number": 23,
+  "slug": "observability-operations",
+  "title": "Follow the Work, Not the Secret",
+  "goal": "Correlate actual API, worker, MCP and source reads; bound admission, cancel durable work and verify application-data restore.",
+  "port": 8302,
+  "knowledge": {
+    "about": "Correlate actual API, worker, MCP and source reads; bound admission, cancel durable work and verify application-data restore. Original partial v1.1 author-draft curriculum. A local functional capstone is not a certified release.",
+    "concept": "Correlate actual API, worker, MCP and source reads; bound admission, cancel durable work and verify application-data restore. Change one input and retain the denied or failed outcome.",
+    "architecture": "React -> API/durable admission slots -> PostgreSQL intent -> actual Temporal -> separate worker -> W3C traceparent -> actual course MCP -> source lookup. Safe SQL spans correlate by job trace ID.",
+    "patterns": "Prefer an explicit oracle and boundary over model authority. Retain uncertainty, scoped ownership and failed rows. Revisit this design before real-user deployment or external writes.",
+    "formulas": "At most two active jobs, three sequential read-only activities each, three attempts per activity. Slots remain occupied until terminal state is observed; no expiry-based oversubscription.",
+    "models": "Deterministic retained candidates and original source/arithmetic oracles. The shared Azure proposer is optional and is not authority, a silent fallback or a cloud deployment claim.",
+    "code": "evaluation.py owns versioned evaluation; durable_jobs.py/operations.py own real engine contracts; telemetry.py/traced_mcp.py own minimised correlation; capstone.py owns scope, approval and release boundaries.",
+    "tools": "Python/FastAPI, React/TypeScript, PostgreSQL, native MCP and Docker Compose. Actual Temporal/worker/UI in 23/24, separate evaluation agent in 22/24. SQL tracing is W3C-compatible, not a deployed OpenTelemetry collector. Earlier LangChain/LangGraph lessons remain separate.",
+    "glossary": "Oracle: expected contract. Critical gate: no average override. Span: timed operation, not raw content. Admission slot: durable concurrency bound. Approval: exact scoped change with expiry. Release gate: evidence decision, not a green demo."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Which fields are deliberately excluded from operational spans?",
+      "options": [
+        "Raw prompts, credentials and arbitrary headers",
+        "Trace IDs",
+        "Operation names",
+        "Measured durations"
+      ],
+      "correct": 0,
+      "explanation": "Raw prompts, credentials and arbitrary headers."
+    },
+    {
+      "id": "q2",
+      "question": "How many active jobs can this local admission table hold?",
+      "options": [
+        "Unlimited",
+        "Two, with durable slots",
+        "One hundred",
+        "A browser-defined number"
+      ],
+      "correct": 1,
+      "explanation": "Two, with durable slots."
+    },
+    {
+      "id": "q3",
+      "question": "When is a durable slot released?",
+      "options": [
+        "On a guessed timeout",
+        "On a lost acknowledgement",
+        "After an observed terminal engine state",
+        "When CSS reloads"
+      ],
+      "correct": 2,
+      "explanation": "After an observed terminal engine state."
+    },
+    {
+      "id": "q4",
+      "question": "Does a cancellation request prove cancellation completed?",
+      "options": [
+        "Yes",
+        "Only on HTTP 200",
+        "Only with a UUID",
+        "No, observe the actual terminal engine state"
+      ],
+      "correct": 3,
+      "explanation": "No, observe the actual terminal engine state."
+    },
+    {
+      "id": "q5",
+      "question": "What does the local trace implementation claim?",
+      "options": [
+        "Full OpenTelemetry infrastructure",
+        "W3C-compatible SQL instrumentation, not a collector deployment",
+        "Production SLO qualification",
+        "All sensitive data captured"
+      ],
+      "correct": 1,
+      "explanation": "W3C-compatible SQL instrumentation, not a collector deployment."
+    },
+    {
+      "id": "q6",
+      "question": "What does the application-database restore test exclude?",
+      "options": [
+        "Restored row comparison",
+        "A separate target database",
+        "Temporal engine disaster recovery",
+        "Explicit restore evidence"
+      ],
+      "correct": 2,
+      "explanation": "Temporal engine disaster recovery."
+    },
+    {
+      "id": "q7",
+      "question": "Does zero deterministic provider usage mean zero operating cost?",
+      "options": [
+        "No, hosting and human effort are excluded",
+        "Yes",
+        "Only locally",
+        "Only without Azure"
+      ],
+      "correct": 0,
+      "explanation": "No, hosting and human effort are excluded."
+    }
+  ]
+}

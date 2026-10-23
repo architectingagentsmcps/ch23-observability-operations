@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "chapter": 23,
+  "checks": [
+    "chapter-specific overview",
+    "actual engine cancellation, terminal observation and native cross-service trace",
+    "shared real native-MCP baseline preserved; responsive lab has no body overflow",
+    "actual API inventory and working self-hosted Swagger",
+    "specific illustrated concepts and actual code",
+    "seven original formative questions graded"
+  ],
+  "page_errors": []
+}

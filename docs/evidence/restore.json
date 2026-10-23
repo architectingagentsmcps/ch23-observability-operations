@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "scope": "Actual pg_dump/psql into a separate temporary application database",
+  "table_sha256": {
+    "comparisons": "6014f2fc5f051fe8045116e995fc7f252db8a5586263a3fabf8be30baed22b33",
+    "curriculum": "11781e19559292c1dc702053ce3aa7e4245bdf3a039acda573d319ad65f2f718",
+    "documents": "82882e64407b023a9a5a0fecbbc62162bf886be880cef8a96fee08677c2fd10f",
+    "durable_job_commands": "63759e05de173cc5c2ed917d6328bc41b5eaa863749f5815b8af1b12c31f8c75",
+    "operation_slots": "1cff76fc847d732a5d61d1ad5aa8c3e8e3490c9020e4241de9dfbe26e7226dea",
+    "operation_spans": "24882eff7f4aaef1e12feb4ba866df35d77fba7db425d322089a254acaf2d74d"
+  },
+  "restored_rows_identical": true,
+  "backup_sha256": "d455e0919c6ec87e42e63f53518a815e73415e66890516f240da52cfaeeed105",
+  "qualification": "Private application-data backup only; excludes Temporal engine DB, credentials lifecycle and production DR"
+}
