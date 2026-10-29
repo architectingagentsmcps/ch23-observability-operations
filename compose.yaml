@@ -129,6 +129,7 @@ services:
     environment:
       <<: *environment
       AGENT_URL: http://study-agent:8001
+      START_RATE_LIMIT_ENABLED: ${START_RATE_LIMIT_ENABLED:-false}
       TEMPORAL_ADDRESS: temporal:7233
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health',timeout=3)"]

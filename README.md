@@ -34,6 +34,15 @@ prune other projects or include private backup dumps in the book.
 
 ## Learn and verify
 
+The optional `START_RATE_LIMIT_ENABLED=true` API environment setting admits five
+`POST /jobs` submissions per rolling sixty seconds and returns HTTP 429 with
+`Retry-After` before further dispatch. Set it in the private `.env` used by
+Compose and recreate the API service. It counts HTTP attempts, including replays and requests
+that later fail validation; it does not reserve provider tokens or grant access.
+Run `python3 -m pytest -q tests/test_start_rate.py` in the locked Python environment.
+The gate is process-wide and resets on restart; it is not a tenant or distributed
+quota. SQL's two durable active-job slots remain a separate concurrency control.
+
 [Current APIs and architecture](docs/seventh-api.md),
 [workshop, ADRs and operations runbook](docs/seventh-workshop.md), and
 [capstone traceability and open gates](docs/seventh-traceability.md).
